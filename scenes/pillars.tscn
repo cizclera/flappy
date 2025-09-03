@@ -1,0 +1,44 @@
+[gd_scene load_steps=5 format=3 uid="uid://dgvytdopghga1"]
+
+[ext_resource type="Script" uid="uid://bogl1y5igdk0g" path="res://scripts/pillars.gd" id="1_c02kj"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7xdna"]
+size = Vector2(58.25, 564)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_c02kj"]
+size = Vector2(58, 636)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_k2loi"]
+size = Vector2(15.5, 129)
+
+[node name="pillars" type="Area2D" groups=["pipes"]]
+script = ExtResource("1_c02kj")
+
+[node name="bottom" type="ColorRect" parent="."]
+offset_left = -29.0
+offset_top = 63.0
+offset_right = 29.0
+offset_bottom = 627.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 345)
+shape = SubResource("RectangleShape2D_7xdna")
+
+[node name="top" type="ColorRect" parent="."]
+offset_left = -29.0
+offset_top = -702.0
+offset_right = 29.0
+offset_bottom = -66.0
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="."]
+position = Vector2(0, -384)
+shape = SubResource("RectangleShape2D_c02kj")
+
+[node name="scorearea" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="scorearea"]
+position = Vector2(38.25, -1.5)
+shape = SubResource("RectangleShape2D_k2loi")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_entered" from="scorearea" to="." method="_on_scorearea_body_entered"]

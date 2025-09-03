@@ -1,0 +1,63 @@
+[gd_scene load_steps=9 format=3 uid="uid://d1qunaudss53d"]
+
+[ext_resource type="Script" uid="uid://bghl3o0a0scb6" path="res://scripts/main.gd" id="1_o5qli"]
+[ext_resource type="PackedScene" uid="uid://b05lpd4wdbouc" path="res://scenes/ground.tscn" id="2_sugp2"]
+[ext_resource type="PackedScene" uid="uid://cu801ohfvpw04" path="res://scenes/gameOver.tscn" id="2_tefeu"]
+[ext_resource type="PackedScene" uid="uid://cp31wp0kvomc0" path="res://scenes/player.tscn" id="3_jyhfs"]
+[ext_resource type="Script" uid="uid://dd6428v2dvx5r" path="res://scripts/player.gd" id="4_jyhfs"]
+[ext_resource type="FontFile" uid="uid://bcksqlt7otyav" path="res://battlenet.ttf" id="5_tbgi4"]
+[ext_resource type="AudioStream" uid="uid://c110mv2ttgohr" path="res://scoresound.mp3" id="7_o6xl0"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tefeu"]
+
+[node name="main" type="Node2D"]
+script = ExtResource("1_o5qli")
+
+[node name="bg" type="ColorRect" parent="."]
+offset_right = 502.0
+offset_bottom = 902.0
+color = Color(0, 0.858824, 1, 1)
+
+[node name="gameOver" parent="." instance=ExtResource("2_tefeu")]
+z_index = 2
+position = Vector2(253, 414)
+
+[node name="player" parent="." instance=ExtResource("3_jyhfs")]
+scale = Vector2(0.32, 0.32)
+collision_layer = 3
+collision_mask = 3
+script = ExtResource("4_jyhfs")
+
+[node name="ground" parent="." instance=ExtResource("2_sugp2")]
+z_index = 1
+position = Vector2(253, 857)
+collision_layer = 2
+
+[node name="pipetimer" type="Timer" parent="."]
+wait_time = 2.0
+autostart = true
+
+[node name="HUD" type="CanvasLayer" parent="."]
+
+[node name="Score" type="Label" parent="HUD"]
+offset_left = 187.0
+offset_top = 824.0
+offset_right = 320.0
+offset_bottom = 865.0
+theme_override_fonts/font = ExtResource("5_tbgi4")
+theme_override_font_sizes/font_size = 34
+text = "SCORE:"
+vertical_alignment = 1
+
+[node name="TouchScreenButton" type="TouchScreenButton" parent="HUD"]
+z_index = 1
+position = Vector2(250, 471)
+scale = Vector2(23.72, 40.16)
+shape = SubResource("RectangleShape2D_tefeu")
+action = "up"
+
+[node name="scoresound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("7_o6xl0")
+
+[connection signal="restart" from="gameOver" to="." method="_on_game_over_restart"]
+[connection signal="timeout" from="pipetimer" to="." method="_on_pipetimer_timeout"]
